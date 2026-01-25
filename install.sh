@@ -2,9 +2,15 @@
 set -eu
 
 PHONE="${1:-}"
+REPO_RAW_BASE="https://raw.githubusercontent.com/techrelay/GL.iNet-CellularModels-SMSonBoot/main"
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "Run as root." >&2
+  exit 1
+fi
+
+if ! command -v curl >/dev/null 2>&1; then
+  echo "ERROR: curl not found. Install requires curl access." >&2
   exit 1
 fi
 
@@ -15,7 +21,7 @@ fi
 
 echo "[*] Downloading sms_on_boot.sh..."
 curl -fsSL \
-  https://raw.githubusercontent.com/zippyy/GL.iNet-CellularModels-SMSonBoot/main/sms_on_boot.sh \
+  "$REPO_RAW_BASE/sms_on_boot.sh" \
   -o /usr/bin/sms_on_boot.sh
 
 chmod +x /usr/bin/sms_on_boot.sh
