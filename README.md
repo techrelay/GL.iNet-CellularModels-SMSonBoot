@@ -2,7 +2,7 @@
 
 Send an SMS from a **GL.iNet cellular router** when it boots — ideal for alerts after **power outages** or unexpected reboots.
 
-This project targets **GL.iNet / OpenWrt firmware** that includes the built-in `sendsms` utility (for example: **GL-XE3000** (**Puli AX**), **GL-X3000** (**Spitz AX**) and other cellular models). It also includes a **Textbelt** option for devices without a cellular modem.
+This project targets **GL.iNet / OpenWrt firmware** that includes the built-in `sendsms` utility (for example: **GL-XE3000** (**Puli AX**), **GL-X3000** (**Spitz AX**) and other cellular models). It also includes a **Textbelt** option for devices without a cellular modem, plus a **Webhook** option for custom integrations.
 
 ---
 
@@ -14,6 +14,7 @@ This project targets **GL.iNet / OpenWrt firmware** that includes the built-in `
 - 🕒 Built-in cooldown to prevent SMS spam
 - 🛠 Uses GL.iNet’s native `sendsms` backend (same path as the web UI)
 - 🌐 Optional webhook delivery for custom integrations
+
 ---
 
 ## ✅ Prerequisites
