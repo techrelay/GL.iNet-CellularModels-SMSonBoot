@@ -13,6 +13,7 @@ This project targets **GL.iNet / OpenWrt firmware** that includes the built-in `
 - 🌐 Automatically detects the active cellular WAN interface
 - 🕒 Built-in cooldown to prevent SMS spam
 - 🛠 Uses GL.iNet’s native `sendsms` backend (same path as the web UI)
+- 🌐 Optional webhook delivery for custom integrations
 ---
 
 ## ✅ Prerequisites
@@ -135,7 +136,7 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/techrelay/GL.iNet-Cellular
 ## 🔧 Configuration & Logs
 
 - **Cooldown:** Each script has a `COOLDOWN` setting (default 300s) to prevent SMS spam.
-- **Phone/keys:** Update `PHONE` (and `TEXTBELT_KEY` for Textbelt) directly in the script files or in `/etc/sms_on_boot_combined.conf` for the combined version.
+- **Phone/keys:** Update `PHONE` (and `TEXTBELT_KEY` for Textbelt) directly in the script files, `/etc/sms_on_boot_combined.conf` for combined, or `/etc/sms_on_boot_webhook.conf` for webhook.
 - **Logs:**
   - `/tmp/sms_on_boot.log`
   - `/tmp/sms_on_boot_textbelt.log`
